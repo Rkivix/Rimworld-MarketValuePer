@@ -11,9 +11,9 @@ using Verse;
 namespace SellValuePer
 {
     [StaticConstructorOnStartup]
-    static class HarmonyPatches
+    static class SellValuePerPatches
     {
-        static HarmonyPatches()
+        static SellValuePerPatches()
         {
             Log.Message("[SellValuePer] Looking for DubsMintMenus");
             foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
@@ -21,7 +21,7 @@ namespace SellValuePer
                 if (asm.FullName.StartsWith("DubsMintMenus"))
                 {
                     new Harmony("doug.SellValuePer").Patch(AccessTools.Method("DubsMintMenus.Patch_BillStack_DoListing:DoRow"), 
-                        transpiler: new HarmonyMethod(typeof(HarmonyPatches), nameof(Hook)));
+                        transpiler: new HarmonyMethod(typeof(SellValuePerPatches), nameof(Hook)));
                     Log.Message("[SellValuePer] Patched DubsMintMenus.Patch_BillStack_DoListing:DoRow");
                 }
             }
@@ -66,7 +66,7 @@ namespace SellValuePer
                 {
                     yield return new CodeInstruction(OpCodes.Ldarg_0);
                     yield return new CodeInstruction(OpCodes.Ldloca_S, rectVariable);
-                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method("SellValuePer.HarmonyPatches:Add"));
+                    yield return new CodeInstruction(OpCodes.Call, typeof(SellValuePerPatches).GetMethod("Add"));
                 }
                 yield return inst[index];
             }
