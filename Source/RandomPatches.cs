@@ -5,7 +5,7 @@ using Verse;
 
 namespace SellValuePer
 {
-    [StaticConstructorOnStartup]
+    /*[StaticConstructorOnStartup]
     static class RandomPatches
     {
 	    static RandomPatches()
@@ -18,5 +18,5 @@ namespace SellValuePer
         {
 	        return null;
         }
-    }
+    }*/
 }
